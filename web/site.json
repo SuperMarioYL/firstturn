@@ -1,0 +1,408 @@
+{
+  "schema": 3,
+  "name": "FirstTurn",
+  "github": "https://github.com/SuperMarioYL/firstturn",
+  "host": "firstturn.lei6393.com",
+  "palette": "auto",
+  "lang": {
+    "primary": "zh",
+    "toggle": true
+  },
+  "meta": {
+    "visual_profile": "neon-particle",
+    "demo_source": "README.md#quickstart",
+    "implementation_version": "0.1.0"
+  },
+  "hero": {
+    "eyebrow": {
+      "zh": "一条命令 · Claude Code / Codex / DeepSeek Harness",
+      "en": "One command · Claude Code / Codex / DeepSeek Harness"
+    },
+    "headline": {
+      "zh": "把机器上已有的凭据\n变成一次可核对的工具调用",
+      "en": "Turn credentials already on the machine\ninto one checkable tool call"
+    },
+    "sub": {
+      "zh": "FirstTurn 只读地发现环境变量凭据或回环端点，把配置写进 harness 自己的原生文件，保留不归它管理的键，并在 --verify 下再发一次真实的 read_file 工具调用，把延迟、模型、工具名和参数是否合法记成一条回执。它不创建账号、不生成 key、不代理模型流量。",
+      "en": "FirstTurn read-only discovers env credentials or a loopback endpoint, writes the harness's own native config while preserving the keys it does not own, and with --verify sends one real read_file tool call and records the latency, model, tool name and argument validity as a receipt. It creates no account, mints no key and proxies no model traffic."
+    },
+    "href": "#quickstart",
+    "cta": {
+      "zh": "跑到第一次验证",
+      "en": "Get to a verified first turn"
+    },
+    "ctaGithub": {
+      "zh": "在 GitHub 查看",
+      "en": "View on GitHub"
+    }
+  },
+  "scene": {
+    "kind": "neon-graph",
+    "fallback": "/assets/presentation/hero-static-dark.svg",
+    "fallbackLight": "/assets/presentation/hero-static-light.svg",
+    "caption": {
+      "zh": "示意场景：配置写入后，一次工具调用把回执带回",
+      "en": "Illustrative: after the write, one tool call brings the receipt back"
+    }
+  },
+  "advantages": [
+    {
+      "title": {
+        "zh": "验证是协议诚实的：一次真实工具调用，不是一句“配好了”",
+        "en": "Verification is protocol-honest: one real tool call, not a claim"
+      },
+      "body": {
+        "zh": "init --verify 写完配置后发一次真实的 read_file 调用，回执记录延迟、模型、工具名和参数是否合法。matrix 只在探测确认本地端点实现了目标 harness 的协议后才标 writable；只实现 OpenAI 协议的端点不会被冒充成支持 Anthropic 协议，FirstTurn 会在 endpoint 层报失败。",
+        "en": "After writing the config, init --verify sends one real read_file call and records the latency, model, tool name and argument validity. matrix marks a loopback endpoint writable only after a probe confirms it speaks the target harness's protocol; an OpenAI-only server is never passed off as Anthropic-capable, and FirstTurn reports the failure at the endpoint layer."
+      },
+      "chips": [
+        "› read_file round-trip",
+        "› matrix stays conservative"
+      ]
+    },
+    {
+      "title": {
+        "zh": "只改自己管理的键，保留未知键",
+        "en": "It touches only the keys it manages and preserves the rest"
+      },
+      "body": {
+        "zh": "claude-code 的配置里保留 permissions、additionalDirectories、hooks、enabledPlugins、effortLevel 及所有未知顶层键；codex 保留 [mcp_servers.*]、[projects.*]、[features] 与上下文窗口设置；deepseek 保留其他 pi-ai provider、用户改过的 displayName 与 models[] 限额。三个文件都以 0600 权限写入。",
+        "en": "For claude-code it preserves permissions, additionalDirectories, hooks, enabledPlugins, effortLevel and every unknown top-level key; for codex it preserves [mcp_servers.*], [projects.*], [features] and context-window settings; for deepseek it preserves other pi-ai providers, user-edited displayName and models[] limits. All three files are written with 0600 permissions."
+      },
+      "chips": [
+        "› ~/.claude/settings.json",
+        "› ~/.codex/config.toml",
+        "› $DSH_HOME/settings.yaml"
+      ]
+    },
+    {
+      "title": {
+        "zh": "写入前备份，--restore 撤回最近一次",
+        "en": "Backup before write, --restore to undo the latest"
+      },
+      "body": {
+        "zh": "已有配置在写入前被复制为同目录下的 <文件名>.bak.<YYYYMMDDTHHMMSS>；想撤销最近一次写入，执行 firstturn init --harness claude-code --restore，它把最新备份复制回去。--restore 不能与 --dry-run 或 --verify 同时使用。",
+        "en": "An existing config is copied to <file>.bak.<YYYYMMDDTHHMMSS> in the same directory before a write. To undo the most recent write, run firstturn init --harness claude-code --restore, which copies the newest backup back. --restore cannot be combined with --dry-run or --verify."
+      },
+      "chips": [
+        "› settings.json.bak.20261202T053602",
+        "› --restore"
+      ]
+    },
+    {
+      "title": {
+        "zh": "一个二进制，没有守护进程，也没有网关",
+        "en": "One binary, no daemon, no gateway"
+      },
+      "body": {
+        "zh": "单个自包含的 Go 二进制，不依赖额外运行时，无守护进程，无遥测，支持 Linux 与 macOS 的 amd64 / arm64。它只写配置，不坐在模型流量路径上：不代理、不路由、不做网关。",
+        "en": "One self-contained Go binary with no extra runtime, no daemon and no telemetry, on Linux and macOS amd64 / arm64. It writes config and does not sit in the model-traffic path: no proxying, no routing, no gateway."
+      },
+      "chips": [
+        "› go 1.24",
+        "› linux / macOS",
+        "› no telemetry"
+      ]
+    },
+    {
+      "title": {
+        "zh": "失败有层，不丢回一个不说明原因的错误",
+        "en": "Failures have a layer, not an opaque error"
+      },
+      "body": {
+        "zh": "失败被分类为 auth、config、endpoint、model 或 tool-schema，回执会指出失败层。比如只实现 OpenAI 协议的端点用于 claude-code 时，报的是 endpoint，而不是一个看不出原因的工具调用错误。",
+        "en": "Failures are classified as auth, config, endpoint, model or tool-schema, and the receipt names the layer. An OpenAI-only endpoint used for claude-code is reported at the endpoint layer instead of as an opaque tool-call error."
+      },
+      "chips": [
+        "› auth · config · endpoint",
+        "› model · tool-schema"
+      ]
+    },
+    {
+      "title": {
+        "zh": "密钥有遮罩，回执里没有原文",
+        "en": "Secrets are redacted; the receipt holds no raw value"
+      },
+      "body": {
+        "zh": "所有打印出来的凭据都经过同一个脱敏器，回执不会包含原始密钥。--dry-run 打印将要写入的配置时遮罩凭据值；scan 本身不发送任何凭据。",
+        "en": "Every printed credential passes through one redactor, so the receipt never contains a raw secret. --dry-run masks credential values in the config it prints, and scan itself transmits no credential."
+      },
+      "chips": [
+        "› one redactor",
+        "› --dry-run masks values",
+        "› scan sends nothing"
+      ]
+    }
+  ],
+  "story": {
+    "intro": {
+      "title": {
+        "zh": "装好 harness，不等于它能跑",
+        "en": "Installing a harness is not the same as making it work"
+      },
+      "body": {
+        "zh": "新机器上可能已经有 Api Key 或一个本地模型端点，但 harness 还需要 provider 账号、计费方式，以及放在特定路径、特定格式里的配置。你复制 key、猜模型 id、发出第一条 prompt，得到一个不说明哪一层失败的 tool-call 错误。FirstTurn 把这段接线变成一条可核对的命令：只读发现、原生写入、一次实测。",
+        "en": "A new machine may already hold an Api Key or a local model endpoint, yet the harness still needs a provider account, billing, and a config at a harness-specific path in a harness-specific format. You paste the key, guess a model id, send the first prompt, and get a tool-call error that names no layer. FirstTurn turns that wiring into one checkable command: read-only discovery, native write, one measurement."
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "一次 init 走的四段",
+          "en": "The four stages behind one init"
+        },
+        "body": {
+          "zh": "detect 只读环境变量并探测一个回环 URL，所有值先过 redact；harness registry 拥有每个 harness 的路径、格式与写法；verify 渲染一个最小工具 schema 并在端点上调用一次；report 打印回执与退出码。scan 是同一套检测的只读视图，它不写文件，也不发送凭据。",
+          "en": "detect reads env vars and probes one loopback URL, with every value passing through redact first; the harness registry owns each harness's path, format and rendering; verify renders one minimal tool schema and calls the endpoint once; report prints the receipt and exit code. scan is the read-only view of the same detection: it writes nothing and transmits no credential."
+        },
+        "image": {
+          "light": "/assets/presentation/process-light.svg",
+          "dark": "/assets/presentation/process-dark.svg",
+          "alt": {
+            "zh": "detect、harness registry、verify、report 四段流程，以及 scan 的只读分支",
+            "en": "The four-stage detect, harness registry, verify and report flow, with scan as its read-only branch"
+          },
+          "mobile": {
+            "light": "/assets/presentation/process-mobile-light.svg",
+            "dark": "/assets/presentation/process-mobile-dark.svg"
+          }
+        }
+      },
+      {
+        "title": {
+          "zh": "一个二进制，四个阶段",
+          "en": "One binary, four stages"
+        },
+        "body": {
+          "zh": "所有代码在单个 Go 二进制里：detect → harness registry → verify → report。没有守护进程、没有网关，也没有遥测。每个 harness 的路径、格式、渲染函数和支持的凭据类型都放在同一个注册表里，新增 harness 不需要改检测逻辑。",
+          "en": "Everything runs in one Go binary: detect → harness registry → verify → report. There is no daemon, no gateway and no telemetry. Each harness's path, format, render function and supported auth kinds live in one registry, so adding a harness does not change detection logic."
+        },
+        "image": {
+          "light": "/assets/presentation/architecture-light.svg",
+          "dark": "/assets/presentation/architecture-dark.svg",
+          "alt": {
+            "zh": "环境变量与回环端点进入 detect，经 harness registry 写到三个原生配置文件，再由 verify 发起一次工具调用并生成回执",
+            "en": "Env credentials and a loopback endpoint enter detect, go through the harness registry to three native config files, then verify sends one tool call and produces the receipt"
+          },
+          "mobile": {
+            "light": "/assets/presentation/architecture-mobile-light.svg",
+            "dark": "/assets/presentation/architecture-mobile-dark.svg"
+          }
+        }
+      },
+      {
+        "title": {
+          "zh": "三个 harness，按各自的协议说话",
+          "en": "Three harnesses, each spoken in its own protocol"
+        },
+        "body": {
+          "zh": "claude-code 写 ~/.claude/settings.json（JSON，Anthropic Messages）；codex 写 ~/.codex/config.toml（TOML，OpenAI chat completions，使用嵌套的 model_provider 与 [model_providers.<id>]）；deepseek 写 ~/.dsh/settings.yaml 或 $DSH_HOME/settings.yaml（YAML，Anthropic Messages，仅环境变量来源）。v0.1 只支持这三个，不多不少。",
+          "en": "claude-code writes ~/.claude/settings.json (JSON, Anthropic Messages); codex writes ~/.codex/config.toml (TOML, OpenAI chat completions, using the nested model_provider and [model_providers.<id>]); deepseek writes ~/.dsh/settings.yaml or $DSH_HOME/settings.yaml (YAML, Anthropic Messages, env source only). v0.1 supports exactly these three."
+        },
+        "image": {
+          "light": "/assets/presentation/integrations-light.svg",
+          "dark": "/assets/presentation/integrations-dark.svg",
+          "alt": {
+            "zh": "claude-code、codex、deepseek 三个 harness 各自的配置文件、格式、协议与可用来源",
+            "en": "The config file, format, protocol and accepted sources for claude-code, codex and deepseek"
+          },
+          "mobile": {
+            "light": "/assets/presentation/integrations-mobile-light.svg",
+            "dark": "/assets/presentation/integrations-mobile-dark.svg"
+          }
+        }
+      }
+    ],
+    "details": [
+      {
+        "title": {
+          "zh": "配置写到哪里，保留什么",
+          "en": "Where the config goes and what is preserved"
+        },
+        "body": {
+          "zh": "写入只碰自己管理的键，三个文件都以 0600 写入。claude-code 的原生格式没有环境变量引用字段，key 值写入它的 env 块；codex 写 model_providers.<id>.env_key，deepseek 写 apiKeyEnv，这两者只写变量名、从不复制密钥，由 harness 启动时解析。已有配置在写入前备份；--restore 把最新备份复制回去。",
+          "en": "Writes touch only the keys FirstTurn manages, and all three files are written 0600. claude-code's native format has no env-reference field, so the key value goes into its env block; codex writes model_providers.<id>.env_key and deepseek writes apiKeyEnv, storing only the variable name and never copying the secret, which the harness resolves at launch. An existing config is backed up before the write; --restore copies the newest backup back."
+        },
+        "code": "claude-code  ~/.claude/settings.json   JSON   Anthropic Messages\ncodex        ~/.codex/config.toml      TOML   OpenAI chat completions\ndeepseek     ~/.dsh/settings.yaml      YAML   Anthropic Messages (env only)"
+      },
+      {
+        "title": {
+          "zh": "路线图",
+          "en": "Roadmap"
+        },
+        "body": {
+          "zh": "v0.1（当前）：scan、init --harness claude-code|codex|deepseek、--verify、matrix、--dry-run、--restore、失败层分类、脱敏审计。v0.2：firstturn pack、按 harness 版本发布的兼容性清单、离线签名许可证。之后：更多 harness 接入同一注册表；Homebrew tap 与 Gitee 镜像；把 matrix 的结果整理成持续更新的兼容性表。暂不计划：读取其他应用持有的订阅登录、账号创建、计费、key 生成、代理或网关、Web UI、遥测。",
+          "en": "v0.1 (current): scan, init --harness claude-code|codex|deepseek, --verify, matrix, --dry-run, --restore, failure-layer classification and redaction audit. v0.2: firstturn pack, a compatibility manifest published per harness version, and offline signed licences. Later: more harnesses behind the same registry; a Homebrew tap and a Gitee mirror; turning matrix output into a continuously updated compatibility table. Not planned: reading a subscription login held by another application, account creation, billing, key minting, proxying or gateways, a web UI, telemetry."
+        },
+        "code": "firstturn matrix"
+      },
+      {
+        "title": {
+          "zh": "更新记录",
+          "en": "Changelog"
+        },
+        "body": {
+          "zh": "0.1.0（2026-12-02）：首次公开版本。m1 完成 scan 与 init --harness claude-code --verify；m2 增加 codex 与 deepseek 写入器以及 matrix；m3 把失败分类为 auth / config / endpoint / model / tool-schema，加入 --dry-run、备份/恢复与统一脱敏，并记录静态终端演示。",
+          "en": "0.1.0 (2026-12-02): first public release. m1 covers scan and init --harness claude-code --verify; m2 adds the codex and deepseek writers plus matrix; m3 classifies failures as auth, config, endpoint, model or tool-schema, adds --dry-run, backup/restore and one redactor, and records the static terminal demo."
+        },
+        "code": "firstturn version\nfirstturn 0.1.0 (dev)"
+      },
+      {
+        "title": {
+          "zh": "许可证",
+          "en": "License"
+        },
+        "body": {
+          "zh": "v0.1 命令行工具以 MIT 协议开源。仓库根目录的 LICENSE 是唯一文本；付费的 Team Pack 计划在 v0.2 发布，不改变 CLI 的 MIT 许可。",
+          "en": "The v0.1 command-line tool is open source under MIT. The LICENSE file at the repo root is the single text; the paid Team Pack is planned for v0.2 and does not change the CLI's MIT licence."
+        },
+        "code": "MIT © 2026 SuperMarioYL"
+      }
+    ]
+  },
+  "demo": {
+    "title": {
+      "zh": "一次真实运行：从 scan 到验证回执",
+      "en": "One real run: from scan to a verified receipt"
+    },
+    "note": {
+      "zh": "下面的命令与输出逐字来自 README 快速开始块，记录于一台只有本地模型端点（127.0.0.1:11434）的机器。接入云端 provider 时，延迟会包含网络往返；模型 id 来自端点公布的模型列表，FirstTurn 不会凭空猜一个。",
+      "en": "Every command and output below is copied verbatim from the README quickstart block, recorded on a machine with only a local model endpoint (127.0.0.1:11434). A hosted provider adds network time to the measurement; the model id comes from the model list the endpoint publishes, and FirstTurn does not invent one."
+    },
+    "source": "https://github.com/SuperMarioYL/firstturn/blob/main/README.md#quickstart",
+    "steps": [
+      {
+        "label": {
+          "zh": "scan：只读地看机器上有什么",
+          "en": "scan: a read-only look at the machine"
+        },
+        "body": {
+          "zh": "列出检测到的凭据、回环端点和每个 harness 会写入的配置路径；不写文件，不发送凭据。",
+          "en": "Lists detected credentials, loopback endpoints and the config path each harness would write; writes nothing and transmits no credential."
+        },
+        "image": "/assets/presentation/demo-scan-light.svg",
+        "imageDark": "/assets/presentation/demo-scan-dark.svg",
+        "command": "firstturn scan",
+        "output": "scan     read-only — no files are written\n\ndetect\n  local  http://127.0.0.1:11434    openai-compatible @ 127.0.0.1:11434\n\ntargets\n  claude-code  ~/.claude/settings.json  json  manages: ANTHROPIC_API_KEY ANTHROPIC_BASE_URL ANTHROPIC_MODEL\n  codex        ~/.codex/config.toml     toml  manages: model model_provider model_providers.<id>.{name,base_url,env_key,wire_api}\n  deepseek     $DSH_HOME/settings.yaml  yaml  manages: llm-pi-ai.providers.<id> agent-default-model.provider agent-default-model.model\n\nnext     firstturn init --harness claude-code --verify"
+      },
+      {
+        "label": {
+          "zh": "init --verify：写入并证明一次工具调用",
+          "en": "init --verify: write, then prove one tool call"
+        },
+        "body": {
+          "zh": "写入 ~/.claude/settings.json，先在端点公布的模型列表里取模型，再发一次 read_file；verify 行给出延迟、模型、工具名与参数是否合法。",
+          "en": "Writes ~/.claude/settings.json, takes a model from the endpoint's published list, then sends one read_file call; the verify line gives the latency, model, tool name and whether the arguments were valid."
+        },
+        "image": "/assets/presentation/demo-verify-light.svg",
+        "imageDark": "/assets/presentation/demo-verify-dark.svg",
+        "command": "firstturn init --harness claude-code --verify",
+        "output": "detect   local: openai-compatible @ 127.0.0.1:11434\nwrite    ~/.claude/settings.json  sha256:206eae002966  (backup settings.json.bak.20261202T053602)\nverify   tool-call round-trip  OK  0 ms  model=qwen3-coder-30b  tool=read_file  args-valid\nresult   first turn verified — start your harness and type your prompt"
+      },
+      {
+        "label": {
+          "zh": "不加 --verify：只写配置，并明确停下",
+          "en": "Without --verify: write only, and stop there"
+        },
+        "body": {
+          "zh": "同一个命令在没有显式开关时不会发送验证请求；回执明确写着 verify skipped，不把未验证说成已验证。",
+          "en": "Without the explicit switch the same command sends no verification request; the receipt says verify skipped rather than calling an unverified config verified."
+        },
+        "image": "/assets/presentation/demo-skipped-light.svg",
+        "imageDark": "/assets/presentation/demo-skipped-dark.svg",
+        "command": "firstturn init --harness claude-code",
+        "output": "detect   local: openai-compatible @ 127.0.0.1:11434\nwrite    ~/.claude/settings.json  sha256:206eae002966  (backup settings.json.bak.20261202T053606)\nverify   skipped — config written; run with --verify to prove a tool-call round-trip\nresult   config written; no round-trip measured"
+      }
+    ]
+  },
+  "quickstart": {
+    "title": {
+      "zh": "在新机器上跑出第一次验证",
+      "en": "Reach a verified first turn on a new machine"
+    },
+    "body": {
+      "zh": "从源码构建需要 Go 1.24 或更高版本；也可以直接 go install。下面每条都能复制执行。scan 不发送任何凭据；init --verify 只把凭据发往它刚刚配置的那个端点。",
+      "en": "Building from source needs Go 1.24 or newer; go install also works. Every command below is runnable as written. scan transmits no credential; init --verify sends the credential only to the endpoint it just configured."
+    },
+    "steps": [
+      {
+        "title": {
+          "zh": "安装",
+          "en": "Install"
+        },
+        "code": "go install github.com/SuperMarioYL/firstturn/cmd/firstturn@latest\nfirstturn version"
+      },
+      {
+        "title": {
+          "zh": "或从源码构建",
+          "en": "Or build from source"
+        },
+        "code": "git clone https://github.com/SuperMarioYL/firstturn.git\ncd firstturn\ngo build -o bin/firstturn ./cmd/firstturn"
+      },
+      {
+        "title": {
+          "zh": "先看它发现了什么（只读）",
+          "en": "See what it finds (read-only)"
+        },
+        "code": "firstturn scan"
+      },
+      {
+        "title": {
+          "zh": "写入配置并验证",
+          "en": "Write the config and verify"
+        },
+        "code": "firstturn init --harness claude-code --verify"
+      }
+    ]
+  },
+  "limitations": [
+    {
+      "zh": "v0.1 只支持 claude-code、codex、deepseek 三个 harness；其他 harness 尚未进入注册表。",
+      "en": "v0.1 supports only claude-code, codex and deepseek; no other harness is in the registry yet."
+    },
+    {
+      "zh": "验证只在 --verify 下发生。不加时只写配置，回执明确打印 verify skipped，不把未验证说成已验证。",
+      "en": "Verification happens only with --verify. Without it the run writes the config and prints verify skipped; it does not call an unverified config verified."
+    },
+    {
+      "zh": "不创建账号、不生成 key、不代理模型流量，也不做网关；它配置端点，不坐在流量路径上。",
+      "en": "It creates no account, mints no key, proxies no model traffic and is not a gateway; it configures an endpoint and does not sit in the traffic path."
+    },
+    {
+      "zh": "不读取其他应用持有的订阅登录；这一点在条款明确前不做。",
+      "en": "It does not read a subscription login held by another application; that stays out until the terms are clear."
+    },
+    {
+      "zh": "验证只覆盖一次最小工具调用，不覆盖长会话、流式输出或具体业务工具。",
+      "en": "Verification covers one minimal tool call, not long sessions, streaming output or domain-specific tools."
+    },
+    {
+      "zh": "本地端点必须实现目标 harness 所需的协议。只实现 OpenAI 协议的端点不能用于 claude-code，FirstTurn 会在 endpoint 层报失败而不是伪造成功。",
+      "en": "A local endpoint must implement the protocol the target harness speaks. An OpenAI-only endpoint cannot serve claude-code, and FirstTurn reports that at the endpoint layer instead of faking success."
+    },
+    {
+      "zh": "claude-code 的原生格式没有环境变量引用字段，key 值会写入它的 env 块；codex 与 deepseek 只写变量名。三个配置文件都以 0600 权限写入。",
+      "en": "claude-code's native format has no env-reference field, so the key value goes into its env block; codex and deepseek store only the variable name. All three config files are written 0600."
+    }
+  ],
+  "cta": {
+    "headline": {
+      "zh": "把新机器的第一次工具调用\n变成可核对的事实",
+      "en": "Make the new machine's first tool call\na checkable fact"
+    },
+    "sub": {
+      "zh": "MIT 开源，单个二进制，无守护进程，无遥测。",
+      "en": "MIT open source, one binary, no daemon, no telemetry."
+    },
+    "button": {
+      "zh": "在 GitHub 开始",
+      "en": "Get started on GitHub"
+    }
+  },
+  "footer": {
+    "tag": {
+      "zh": "Go 1.24 · MIT · linux / macOS · 无守护进程 · 无遥测",
+      "en": "Go 1.24 · MIT · linux / macOS · no daemon · no telemetry"
+    }
+  }
+}

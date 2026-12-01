@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1240" viewBox="0 0 720 1240" role="img" aria-label="FirstTurn architecture: one binary, no daemon, no gateway" data-palette="5ee656-6ae7a6-cbf6ac-fe6927514783">
+  <style>
+    text { font-family: -apple-system,'Segoe UI','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif; }
+    .mono { font-family: 'SF Mono','JetBrains Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace; }
+    .drift1 { animation: drift1 7s ease-in-out infinite alternate; }
+    .drift2 { animation: drift2 9s ease-in-out infinite alternate; }
+    .pulse  { animation: pulse 2.6s ease-in-out infinite; }
+    .flow   { stroke-dasharray: 6 8; animation: march 1.6s linear infinite; }
+    .flow-slow { stroke-dasharray: 5 9; animation: march 3.2s linear infinite; }
+    .blink  { animation: blink 2.4s steps(2, jump-none) infinite; }
+    @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(14px,-18px); } }
+    @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-12px,16px); } }
+    @keyframes pulse  { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    @keyframes march  { to { stroke-dashoffset: -28; } }
+    @keyframes blink  { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .drift1,.drift2,.pulse,.flow,.flow-slow,.blink { animation: none; }
+    }</style>
+  <rect width="720" height="1240" fill="#f9fef9"/>
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#368331" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#3b815d" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#f9fef9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g><line x1="60" y1="0" x2="60" y2="1240" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="180" y1="0" x2="180" y2="1240" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="300" y1="0" x2="300" y2="1240" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="420" y1="0" x2="420" y2="1240" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="540" y1="0" x2="540" y2="1240" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="660" y1="0" x2="660" y2="1240" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="60" x2="720" y2="60" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="180" x2="720" y2="180" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="300" x2="720" y2="300" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="420" x2="720" y2="420" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="540" x2="720" y2="540" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="660" x2="720" y2="660" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="780" x2="720" y2="780" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="900" x2="720" y2="900" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="1020" x2="720" y2="1020" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="1140" x2="720" y2="1140" stroke="#cef7cb" stroke-width="0.5" opacity="0.5"/><g class="drift1"><circle cx="171.0" cy="710.0" r="1" fill="#657a56" opacity="0.10"/><circle cx="634.0" cy="329.0" r="1.7" fill="#368331" opacity="0.15"/><circle cx="133.0" cy="438.0" r="2.4" fill="#657a56" opacity="0.20"/><circle cx="660.0" cy="77.0" r="1" fill="#368331" opacity="0.25"/><circle cx="631.0" cy="366.0" r="1.7" fill="#657a56" opacity="0.10"/><circle cx="614.0" cy="405.0" r="2.4" fill="#368331" opacity="0.15"/><circle cx="73.0" cy="634.0" r="1" fill="#657a56" opacity="0.20"/><circle cx="480.0" cy="133.0" r="1.7" fill="#368331" opacity="0.25"/><circle cx="91.0" cy="382.0" r="2.4" fill="#657a56" opacity="0.10"/><circle cx="394.0" cy="61.0" r="1" fill="#368331" opacity="0.15"/><circle cx="113.0" cy="710.0" r="1.7" fill="#657a56" opacity="0.20"/><circle cx="600.0" cy="329.0" r="2.4" fill="#368331" opacity="0.25"/><circle cx="451.0" cy="438.0" r="1" fill="#657a56" opacity="0.10"/><circle cx="74.0" cy="77.0" r="1.7" fill="#368331" opacity="0.15"/></g><g class="drift2"><circle cx="553.0" cy="366.0" r="2.4" fill="#657a56" opacity="0.20"/><circle cx="520.0" cy="405.0" r="1" fill="#368331" opacity="0.25"/><circle cx="211.0" cy="634.0" r="1.7" fill="#657a56" opacity="0.10"/><circle cx="54.0" cy="133.0" r="2.4" fill="#368331" opacity="0.15"/><circle cx="493.0" cy="382.0" r="1" fill="#657a56" opacity="0.20"/><circle cx="340.0" cy="61.0" r="1.7" fill="#368331" opacity="0.25"/><circle cx="371.0" cy="710.0" r="2.4" fill="#657a56" opacity="0.10"/><circle cx="534.0" cy="329.0" r="1" fill="#368331" opacity="0.15"/><circle cx="533.0" cy="438.0" r="1.7" fill="#657a56" opacity="0.20"/><circle cx="460.0" cy="77.0" r="2.4" fill="#368331" opacity="0.25"/><circle cx="31.0" cy="366.0" r="1" fill="#657a56" opacity="0.10"/><circle cx="214.0" cy="405.0" r="1.7" fill="#368331" opacity="0.15"/><circle cx="273.0" cy="634.0" r="2.4" fill="#657a56" opacity="0.20"/><circle cx="380.0" cy="133.0" r="1" fill="#368331" opacity="0.25"/></g></g>
+  <text x="40" y="58" font-size="27" font-weight="600" fill="#142a1c">一个二进制<tspan fill="#577b6b" font-size="17.82"> · 四个阶段，零守护进程</tspan></text>
+
+  <rect x="40" y="92" width="640" height="176" rx="12" fill="#f7fef7" stroke="#368331" stroke-width="1.8"/>
+  <text x="64" y="126" font-size="15" fill="#577b6b">机器上已有的来源</text>
+  <g><rect x="64" y="142" width="168" height="30" rx="15" fill="#f4fdf3" stroke="#cef7cb" stroke-width="1.1"/><text x="148" y="161.5" text-anchor="middle" font-size="12.5" fill="#577b6b" class="mono">env key</text></g>
+  <g><rect x="244" y="142" width="196" height="30" rx="15" fill="#f4fdf3" stroke="#cef7cb" stroke-width="1.1"/><text x="342" y="161.5" text-anchor="middle" font-size="12.5" fill="#577b6b" class="mono">loopback endpoint</text></g>
+  <text x="64" y="204" font-size="13" class="mono" fill="#577b6b">ANTHROPIC_API_KEY · OPENAI_API_KEY</text>
+  <text x="64" y="228" font-size="13" class="mono" fill="#577b6b">DEEPSEEK_API_KEY · MOONSHOT_API_KEY · KIMI_API_KEY</text>
+  <text x="64" y="252" font-size="13" class="mono" fill="#3b815d">127.0.0.1:11434 · 127.0.0.1:8000</text>
+
+  <path d="M 360 268 L 360 308" stroke="#368331" stroke-width="2" class="flow" fill="none"/>
+  <text x="380" y="294" font-size="13" class="mono" fill="#368331">read-only detect</text>
+
+  <rect x="40" y="308" width="640" height="540" rx="12" fill="#f7fef7" stroke="#368331" stroke-width="1.8"/>
+  <text x="64" y="342" font-size="15" fill="#577b6b">firstturn · 单个 Go 二进制</text>
+  <g>
+      <rect x="64" y="360" width="592" height="100" rx="12" fill="#f7fef7" stroke="#cef7cb" stroke-width="1.3"/>
+      <text x="86" y="398" font-size="17" class="mono" fill="#3b815d">detect</text>
+      <text x="86" y="430" font-size="13.5" fill="#577b6b">env + one loopback probe; values redacted</text>
+    </g>
+<g>
+      <rect x="64" y="478" width="592" height="100" rx="12" fill="#f7fef7" stroke="#cef7cb" stroke-width="1.3"/>
+      <text x="86" y="516" font-size="17" class="mono" fill="#3b815d">harness registry</text>
+      <text x="86" y="548" font-size="13.5" fill="#577b6b">path · format · render · auth kinds</text>
+    </g>
+<g>
+      <rect x="64" y="596" width="592" height="100" rx="12" fill="#f7fef7" stroke="#368331" stroke-width="1.8"/>
+      <text x="86" y="634" font-size="17" class="mono" fill="#368331">verify</text>
+      <text x="86" y="666" font-size="13.5" fill="#577b6b">one read_file tool call, one measurement</text>
+    </g>
+<g>
+      <rect x="64" y="714" width="592" height="100" rx="12" fill="#f7fef7" stroke="#cef7cb" stroke-width="1.3"/>
+      <text x="86" y="752" font-size="17" class="mono" fill="#3b815d">report</text>
+      <text x="86" y="784" font-size="13.5" fill="#577b6b">receipt, exit code, named failure layer</text>
+    </g>
+  <text x="64" y="836" font-size="13.5" class="mono" fill="#368331">no daemon · no gateway · no telemetry · one process</text>
+
+  <path d="M 360 848 L 360 888" stroke="#368331" stroke-width="2" class="flow" fill="none"/>
+
+  <rect x="40" y="888" width="640" height="228" rx="12" fill="#f7fef7" stroke="#cef7cb" stroke-width="1.3" stroke-dasharray="6 6"/>
+  <text x="64" y="922" font-size="15" fill="#577b6b">三个原生配置文件 · 0600</text>
+  <text x="84" y="960" font-size="16" class="mono" fill="#142a1c">~/.claude/settings.json</text>
+<text x="84" y="1002" font-size="16" class="mono" fill="#142a1c">~/.codex/config.toml</text>
+<text x="84" y="1044" font-size="16" class="mono" fill="#142a1c">$DSH_HOME/settings.yaml</text>
+  <text x="64" y="1094" font-size="13" fill="#577b6b">写入前生成时间戳备份；--restore 复制最新备份回去。</text>
+  <text x="40" y="1220" font-size="13.5" fill="#577b6b">它写配置，不代理也不路由模型流量。</text>
+
+</svg>

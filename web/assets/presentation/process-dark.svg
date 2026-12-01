@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="528" viewBox="0 0 1200 528" role="img" aria-label="FirstTurn process: detect, registry, verify, report" data-palette="5ee656-6ae7a6-cbf6ac-fe6927514783">
+  <style>
+    text { font-family: -apple-system,'Segoe UI','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif; }
+    .mono { font-family: 'SF Mono','JetBrains Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace; }
+    .drift1 { animation: drift1 7s ease-in-out infinite alternate; }
+    .drift2 { animation: drift2 9s ease-in-out infinite alternate; }
+    .pulse  { animation: pulse 2.6s ease-in-out infinite; }
+    .flow   { stroke-dasharray: 6 8; animation: march 1.6s linear infinite; }
+    .flow-slow { stroke-dasharray: 5 9; animation: march 3.2s linear infinite; }
+    .blink  { animation: blink 2.4s steps(2, jump-none) infinite; }
+    @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(14px,-18px); } }
+    @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-12px,16px); } }
+    @keyframes pulse  { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+    @keyframes march  { to { stroke-dashoffset: -28; } }
+    @keyframes blink  { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .drift1,.drift2,.pulse,.flow,.flow-slow,.blink { animation: none; }
+    }</style>
+  <rect width="1200" height="528" fill="#050c0d"/>
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="halo" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#5ee656" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#6ae7a6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050c0d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g><line x1="60" y1="0" x2="60" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="180" y1="0" x2="180" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="300" y1="0" x2="300" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="420" y1="0" x2="420" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="540" y1="0" x2="540" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="660" y1="0" x2="660" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="780" y1="0" x2="780" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="900" y1="0" x2="900" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="1020" y1="0" x2="1020" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="1140" y1="0" x2="1140" y2="528" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="60" x2="1200" y2="60" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="180" x2="1200" y2="180" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="300" x2="1200" y2="300" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><line x1="0" y1="420" x2="1200" y2="420" stroke="#193c1d" stroke-width="0.5" opacity="0.5"/><g class="drift1"><circle cx="15.0" cy="410.0" r="1" fill="#cbf6ac" opacity="0.10"/><circle cx="1146.0" cy="409.0" r="1.7" fill="#5ee656" opacity="0.15"/><circle cx="1109.0" cy="278.0" r="2.4" fill="#cbf6ac" opacity="0.20"/><circle cx="768.0" cy="389.0" r="1" fill="#5ee656" opacity="0.25"/><circle cx="655.0" cy="198.0" r="1.7" fill="#cbf6ac" opacity="0.10"/><circle cx="666.0" cy="69.0" r="2.4" fill="#5ee656" opacity="0.15"/><circle cx="289.0" cy="442.0" r="1" fill="#cbf6ac" opacity="0.20"/><circle cx="1088.0" cy="29.0" r="1.7" fill="#5ee656" opacity="0.25"/><circle cx="415.0" cy="282.0" r="2.4" fill="#cbf6ac" opacity="0.10"/><circle cx="846.0" cy="405.0" r="1" fill="#5ee656" opacity="0.15"/><circle cx="449.0" cy="262.0" r="1.7" fill="#cbf6ac" opacity="0.20"/><circle cx="968.0" cy="325.0" r="2.4" fill="#5ee656" opacity="0.25"/><circle cx="1095.0" cy="450.0" r="1" fill="#cbf6ac" opacity="0.10"/><circle cx="926.0" cy="61.0" r="1.7" fill="#5ee656" opacity="0.15"/></g><g class="drift2"><circle cx="389.0" cy="410.0" r="2.4" fill="#cbf6ac" opacity="0.20"/><circle cx="128.0" cy="409.0" r="1" fill="#5ee656" opacity="0.25"/><circle cx="1135.0" cy="278.0" r="1.7" fill="#cbf6ac" opacity="0.10"/><circle cx="306.0" cy="389.0" r="2.4" fill="#5ee656" opacity="0.15"/><circle cx="1149.0" cy="198.0" r="1" fill="#cbf6ac" opacity="0.20"/><circle cx="148.0" cy="69.0" r="1.7" fill="#5ee656" opacity="0.25"/><circle cx="235.0" cy="442.0" r="2.4" fill="#cbf6ac" opacity="0.10"/><circle cx="686.0" cy="29.0" r="1" fill="#5ee656" opacity="0.15"/><circle cx="569.0" cy="282.0" r="1.7" fill="#cbf6ac" opacity="0.20"/><circle cx="288.0" cy="405.0" r="2.4" fill="#5ee656" opacity="0.25"/><circle cx="1015.0" cy="262.0" r="1" fill="#cbf6ac" opacity="0.10"/><circle cx="986.0" cy="325.0" r="1.7" fill="#5ee656" opacity="0.15"/><circle cx="49.0" cy="450.0" r="2.4" fill="#cbf6ac" opacity="0.20"/><circle cx="88.0" cy="61.0" r="1" fill="#5ee656" opacity="0.25"/></g></g>
+  <text x="40" y="56" font-size="24" font-weight="600" fill="#f5fdee">一次 init 走的四段<tspan fill="#97b9a8" font-size="15.84"> · detect → registry → verify → report</tspan></text>
+  <g>
+      <rect x="40" y="110" width="256" height="244" rx="12" fill="#0c1717" stroke="#193c1d" stroke-width="1.3"/>
+      <circle cx="72" cy="146" r="16" fill="#0a1713" stroke="#6ae7a6" stroke-width="1.4"/>
+      <text x="72" y="151" text-anchor="middle" font-size="13" class="mono" fill="#5ee656">01</text>
+      <text x="62" y="196" font-size="25" font-weight="600" fill="#f5fdee">detect</text>
+      <text x="62" y="222" font-size="12.5" class="mono" fill="#97b9a8">read-only discovery</text>
+      <text x="62" y="256" font-size="13" class="mono" fill="#97b9a8">env vars + one loopback URL</text>
+      <text x="62" y="280" font-size="13" fill="#97b9a8">every value passes through redact</text>
+      <line x1="62" y1="304" x2="274" y2="304" stroke="#193c1d" stroke-width="1"/>
+      <text x="62" y="330" font-size="12" class="mono" fill="#6ae7a6">in-process</text>
+      <path d="M 296 232 L 332 232" stroke="#5ee656" stroke-width="1.8" class="flow" fill="none"/>
+    </g>
+<g>
+      <rect x="332" y="110" width="256" height="244" rx="12" fill="#0c1717" stroke="#193c1d" stroke-width="1.3"/>
+      <circle cx="364" cy="146" r="16" fill="#0a1713" stroke="#6ae7a6" stroke-width="1.4"/>
+      <text x="364" y="151" text-anchor="middle" font-size="13" class="mono" fill="#5ee656">02</text>
+      <text x="354" y="196" font-size="25" font-weight="600" fill="#f5fdee">registry</text>
+      <text x="354" y="222" font-size="12.5" class="mono" fill="#97b9a8">native write</text>
+      <text x="354" y="256" font-size="13" class="mono" fill="#97b9a8">path · format · render</text>
+      <text x="354" y="280" font-size="13" fill="#97b9a8">one place per harness</text>
+      <line x1="354" y1="304" x2="566" y2="304" stroke="#193c1d" stroke-width="1"/>
+      <text x="354" y="330" font-size="12" class="mono" fill="#6ae7a6">in-process</text>
+      <path d="M 588 232 L 624 232" stroke="#5ee656" stroke-width="1.8" class="flow" fill="none"/>
+    </g>
+<g>
+      <rect x="624" y="110" width="256" height="244" rx="12" fill="#0c1717" stroke="#5ee656" stroke-width="1.8"/>
+      <circle cx="656" cy="146" r="16" fill="#0a1713" stroke="#5ee656" stroke-width="1.4"/>
+      <text x="656" y="151" text-anchor="middle" font-size="13" class="mono" fill="#5ee656">03</text>
+      <text x="646" y="196" font-size="25" font-weight="600" fill="#f5fdee">verify</text>
+      <text x="646" y="222" font-size="12.5" class="mono" fill="#97b9a8">one measurement</text>
+      <text x="646" y="256" font-size="13" class="mono" fill="#97b9a8">one real read_file call</text>
+      <text x="646" y="280" font-size="13" fill="#97b9a8">latency · model · args-valid</text>
+      <line x1="646" y1="304" x2="858" y2="304" stroke="#193c1d" stroke-width="1"/>
+      <text x="646" y="330" font-size="12" class="mono" fill="#5ee656">one real call</text>
+      <path d="M 880 232 L 916 232" stroke="#5ee656" stroke-width="1.8" class="flow" fill="none"/>
+    </g>
+<g>
+      <rect x="916" y="110" width="256" height="244" rx="12" fill="#0c1717" stroke="#193c1d" stroke-width="1.3"/>
+      <circle cx="948" cy="146" r="16" fill="#0a1713" stroke="#6ae7a6" stroke-width="1.4"/>
+      <text x="948" y="151" text-anchor="middle" font-size="13" class="mono" fill="#5ee656">04</text>
+      <text x="938" y="196" font-size="25" font-weight="600" fill="#f5fdee">report</text>
+      <text x="938" y="222" font-size="12.5" class="mono" fill="#97b9a8">receipt + exit code</text>
+      <text x="938" y="256" font-size="13" class="mono" fill="#97b9a8">0 written · 2 failed</text>
+      <text x="938" y="280" font-size="13" fill="#97b9a8">the failing layer is named</text>
+      <line x1="938" y1="304" x2="1150" y2="304" stroke="#193c1d" stroke-width="1"/>
+      <text x="938" y="330" font-size="12" class="mono" fill="#6ae7a6">in-process</text>
+      
+    </g>
+  <rect x="40" y="380" width="1120" height="78" rx="12" fill="#0c1717" stroke="#193c1d" stroke-width="1.3" stroke-dasharray="6 6"/>
+  <text x="64" y="412" font-size="15" font-weight="600" fill="#f5fdee">scan 是同一套检测的只读分支</text>
+  <text x="64" y="440" font-size="13.5" class="mono" fill="#5ee656">detect + registry · writes nothing · transmits no credential · matrix is read-only too</text>
+  <text x="40" y="502" font-size="13.5" fill="#97b9a8">v0.1 只支持 claude-code / codex / deepseek；验证只在 --verify 下发生。</text>
+
+</svg>
